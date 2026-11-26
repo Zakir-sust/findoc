@@ -37,6 +37,10 @@ public static class ChatEndpoints
         // curl -N -X POST http://localhost:5080/chat -H 'Content-Type: application/json' \
         //   -d '{"question":"How many shares did Tesla grant in its 2025 CEO Performance Award?","report":"tesla-fy2025"}'
         app.MapPost("/chat", StreamAnswerAsync);
+
+        // The same question as one JSON object: { answer, citations, confidence, fallback } (C18).
+        // curl -X POST http://localhost:5080/chat/json -H 'Content-Type: application/json' -d '{"question":"Apple'\''s net income in fiscal 2026?"}'
+        app.MapPost("/chat/json", JsonAnswerEndpoint.AnswerAsJsonAsync);
         return app;
     }
 
@@ -183,7 +187,7 @@ public static class ChatEndpoints
     /// A get_financial_metric result as it comes back in the stream: the result object itself, or its JSON
     /// (MEAI serializes a function's return value). A failed call carries an error message instead: ignored here.
     /// </summary>
-    private static MetricResult? ReadMetricResult(object? result) => result switch
+    internal static MetricResult? ReadMetricResult(object? result) => result switch
     {
         MetricResult metric => metric,
         JsonElement { ValueKind: JsonValueKind.Object } json => json.Deserialize<MetricResult>(FinancialMetricTool.JsonOptions),

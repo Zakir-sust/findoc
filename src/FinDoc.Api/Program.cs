@@ -36,6 +36,9 @@ builder.Services.AddSingleton<FinancialMetricTool>();
 // IChatClient for POST /chat: Ollama or Azure OpenAI, picked by Chat:Provider. Stops start-up if its settings are missing.
 builder.Services.AddFinDocChatClient(builder.Configuration);
 
+// POST /chat/json (C18): how many times a reply that fails the checks is retried before the fallback.
+builder.Services.Configure<JsonAnswerSettings>(builder.Configuration.GetSection(JsonAnswerSettings.SectionName));
+
 var app = builder.Build();
 
 // Local learning project: apply EF migrations at start-up so `dotnet run` is enough.
