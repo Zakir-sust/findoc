@@ -1,5 +1,7 @@
 using System.ClientModel;
 using Azure.AI.OpenAI;
+using FinDoc.Api.Usage;
+using FinDoc.Core.Usage;
 using Microsoft.Extensions.AI;
 using OllamaSharp;
 using OllamaSharp.Models;
@@ -21,7 +23,7 @@ public static class ChatClientSetup
 
         // AddChatClient registers the provider's client and returns a ChatClientBuilder. Each layer added to the
         // builder wraps the client; the first one added is the outermost. A request goes:
-        //   ConfigureOptions (Ollama only) -> UseFunctionInvocation -> UseLogging -> provider client
+        //   ConfigureOptions (Ollama only) -> UseFunctionInvocation -> usage tracking -> UseLogging -> provider client
         var pipeline = settings.Provider switch
         {
             ChatProvider.Ollama => services
@@ -37,6 +39,19 @@ public static class ChatClientSetup
         // messages and calls the model again. At most 3 rounds per question, so a model that keeps calling stops.
         // It sits outside UseLogging, so each round trip to the model is logged on its own.
         pipeline.UseFunctionInvocation(configure: client => client.MaximumIterationsPerRequest = 3);
+
+        // Usage tracking (C19): times, prices and saves every model round trip. Inside UseFunctionInvocation, so a
+        // tool call's two model calls (and a /chat/json retry) are two rows, not one blurred total.
+        var (price, model) = settings.Provider == ChatProvider.AzureOpenAI
+            ? (settings.AzureOpenAI.Price, settings.AzureOpenAI.Deployment)
+            : (ModelPrice.Free, settings.Ollama.Model);
+        services.AddHttpContextAccessor();
+        services.AddSingleton<IModelCallSink, DbModelCallSink>();
+        pipeline.Use((inner, sp) => new UsageTrackingChatClient(
+            inner, price, model,
+            sp.GetRequiredService<IModelCallSink>(),
+            sp.GetRequiredService<IHttpContextAccessor>(),
+            sp.GetRequiredService<ILogger<UsageTrackingChatClient>>()));
 
         // UseLogging: logs "GetStreamingResponseAsync invoked/completed" at Debug, and at Trace also the full
         // messages and options sent (so you can see the real prompt). Trace contains user data: dev only.

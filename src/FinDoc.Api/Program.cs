@@ -4,6 +4,7 @@ using OllamaSharp;
 using FinDoc.Api.Chat;
 using FinDoc.Api.Documents;
 using FinDoc.Api.Messaging;
+using FinDoc.Api.Usage;
 using FinDoc.Core.Data;
 using FinDoc.Core.Messaging;
 using FinDoc.Core.Metrics;
@@ -39,6 +40,9 @@ builder.Services.AddFinDocChatClient(builder.Configuration);
 // POST /chat/json (C18): how many times a reply that fails the checks is retried before the fallback.
 builder.Services.Configure<JsonAnswerSettings>(builder.Configuration.GetSection(JsonAnswerSettings.SectionName));
 
+// GET /stats reads the clock through TimeProvider, so a test can fix "now".
+builder.Services.AddSingleton(TimeProvider.System);
+
 var app = builder.Build();
 
 // Local learning project: apply EF migrations at start-up so `dotnet run` is enough.
@@ -51,6 +55,7 @@ using (var scope = app.Services.CreateScope())
 app.MapGet("/", () => "FinDoc API");
 app.MapDocumentEndpoints();
 app.MapChatEndpoints();
+app.MapStatsEndpoints();
 
 app.Run();
 

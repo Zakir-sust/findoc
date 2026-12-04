@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using FinDoc.Core.Documents;
+using FinDoc.Core.Usage;
 
 namespace FinDoc.Core.Data;
 
@@ -14,6 +15,9 @@ public class FinDocDbContext(DbContextOptions<FinDocDbContext> options) : DbCont
     public DbSet<Document> Documents => Set<Document>();
 
     public DbSet<Chunk> Chunks => Set<Chunk>();
+
+    /// <summary>One row per chat-model round trip (C19): tokens, latency, cost. Read by GET /stats.</summary>
+    public DbSet<ModelCall> ModelCalls => Set<ModelCall>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -39,6 +43,17 @@ public class FinDocDbContext(DbContextOptions<FinDocDbContext> options) : DbCont
             e.HasIndex(c => c.Embedding)
                 .HasMethod("hnsw")
                 .HasOperators("vector_cosine_ops");
+        });
+
+        modelBuilder.Entity<ModelCall>(e =>
+        {
+            e.Property(c => c.RequestId).HasMaxLength(100);
+            e.Property(c => c.Endpoint).HasMaxLength(200);
+            e.Property(c => c.Model).HasMaxLength(100);
+            // Dollars to 8 decimals: one gpt-4.1-mini output token costs $0.0000016.
+            e.Property(c => c.CostUsd).HasPrecision(18, 8);
+            // GET /stats filters by time ("since").
+            e.HasIndex(c => c.CreatedAt);
         });
     }
 }

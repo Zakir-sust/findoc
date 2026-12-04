@@ -1,3 +1,5 @@
+using FinDoc.Core.Usage;
+
 namespace FinDoc.Api.Chat;
 
 public enum ChatProvider
@@ -41,6 +43,11 @@ public sealed class ChatSettings
                 Require(AzureOpenAI.ApiKey, "Chat:AzureOpenAI:ApiKey",
                     "Set it with `dotnet user-secrets set \"Chat:AzureOpenAI:ApiKey\" \"<key>\" --project src/FinDoc.Api` " +
                     "or the env var Chat__AzureOpenAI__ApiKey. Never put it in appsettings.json.");
+                // C19: without a price every call would cost $0 in /stats, a silent miss. So it's required.
+                if (AzureOpenAI.Price.InputPerMillion <= 0 || AzureOpenAI.Price.OutputPerMillion <= 0)
+                    throw new InvalidOperationException(
+                        "Chat:AzureOpenAI:Price is missing: set InputPerMillion and OutputPerMillion (US$ per 1M tokens) " +
+                        "from the deployment's pricing page.");
                 break;
         }
     }
@@ -78,4 +85,7 @@ public sealed class AzureOpenAISettings
 
     /// <summary>Secret: user secrets or an env var only, never a committed file.</summary>
     public string ApiKey { get; set; } = "";
+
+    /// <summary>The deployment's price (C19), not a secret: appsettings.json. Ollama has none (local = $0).</summary>
+    public ModelPrice Price { get; set; } = new();
 }

@@ -35,6 +35,26 @@ public class ChatSettingsTests
     }
 
     [Fact]
+    public void Azure_without_a_price_fails_and_names_it()
+    {
+        // C19: a missing price would make every call cost $0 in /stats, so start-up refuses it.
+        var chatSettings = new ChatSettings
+        {
+            Provider = ChatProvider.AzureOpenAI,
+            AzureOpenAI = new AzureOpenAISettings
+            {
+                Endpoint = "https://example.openai.azure.com/",
+                Deployment = "gpt-test",
+                ApiKey = "test-key",
+            },
+        };
+
+        var ex = Assert.Throws<InvalidOperationException>(() => chatSettings.Validate());
+
+        Assert.Contains("Chat:AzureOpenAI:Price", ex.Message);
+    }
+
+    [Fact]
     public void Complete_ollama_settings_pass()
     {
         // The other two tests would also pass if Validate always threw; this one rules that out.
