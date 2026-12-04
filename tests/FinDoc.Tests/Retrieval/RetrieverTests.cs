@@ -37,7 +37,7 @@ public sealed class RetrieverTests : IDisposable
         _retriever = new Retriever(_db, _ollama);
     }
 
-    // g02, g05 and g07 from evals/golden.draft.json (Apple's fiscal 2026 10-K). Known miss, kept out on purpose:
+    // g02, g05 and g07 from evals/golden.json (Apple's fiscal 2026 10-K). Known miss, kept out on purpose:
     // g04 "How many employees…" ranks its chunk 33rd (one sentence inside an ~800-token Item 1 chunk). The evals (C22) count it.
     [Theory]
     [InlineData("How much did Apple spend on research and development in fiscal 2026, and how did that change?", "Item 7")]

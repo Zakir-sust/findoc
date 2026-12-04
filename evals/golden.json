@@ -1,7 +1,6 @@
 {
-  "_status": "DRAFT. 30 questions written by Claude on 13 Nov 2026 from the reports' extracted text (not from memory), each with the PDF page the answer is on. Not yet checked by you: C20 (g01-g15) and C21 (g16-g30) open each page and confirm. Then rename this file to golden.json.",
-  "_howToVerify": "For each item open sources/<expected.report>.pdf at expected.page, confirm every keyFact and that the answer sits in one of expected.items, fix or replace the item, set verified=true.",
-  "_shape": "expected.report = a file name in scripts/download-sources.sh without .pdf. expected.items = the items a correct citation may point to (headline numbers appear in both Item 7, the discussion, and Item 8, the statements). keyFacts = what a good answer must contain. g29-g30 have no source: the right answer is a refusal.",
+  "_status": "Checked 5 Dec 2026 by Claude against each page's extracted text (C20-C21; my call, DECISIONS 5 Dec): every key fact found on its page, the item read from the page's headings, and every page where the key number appears searched, so expected.items lists every item a correct citation can point to. Fixes: g05, g12, g20 widened · g17, g24 narrowed · g20, g24 facts rewritten · g06, g08 notes · g31 added (a near-miss refusal).",
+  "_shape": "expected.report = a file name in scripts/download-sources.sh without .pdf. expected.items = the items a correct citation may point to (headline numbers appear in both Item 7, the discussion, and Item 8, the statements). keyFacts = what a good answer must contain. g29-g31 have no source: the right answer is a refusal. note = context for a human or judge, not a required fact.",
   "items": [
     {
       "id": "g01",
@@ -18,7 +17,7 @@
         "$478,834 million (about $478.8 billion)",
         "up 15% from $416,161 million in fiscal 2025"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g02",
@@ -36,7 +35,7 @@
         "up 32% from $34,550 million",
         "10% of total net sales"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g03",
@@ -52,7 +51,7 @@
         "$132,175 million",
         "fiscal 2025: $112,010 million"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g04",
@@ -68,7 +67,7 @@
         "approximately 167,000 full-time equivalent employees",
         "as of September 26, 2026"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g05",
@@ -76,7 +75,8 @@
       "expected": {
         "report": "apple-fy2026",
         "items": [
-          "Item 7"
+          "Item 7",
+          "Item 8"
         ],
         "page": 29
       },
@@ -84,7 +84,8 @@
         "iPhone net sales $254,098 million",
         "up 21%"
       ],
-      "verified": false
+      "note": "iPhone net sales are also in Item 8's net sales by category (p. 42).",
+      "verified": true
     },
     {
       "id": "g06",
@@ -100,7 +101,8 @@
         "$82,378 million, up 28%",
         "higher net sales of iPhone and Mac"
       ],
-      "verified": false
+      "note": "The report also says a stronger renminbi had a favorable impact (p. 28); a good answer may add it.",
+      "verified": true
     },
     {
       "id": "g07",
@@ -115,7 +117,7 @@
       "keyFacts": [
         "Cupertino, California"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g08",
@@ -132,7 +134,8 @@
         "Products $355,533 million",
         "Services $123,301 million"
       ],
-      "verified": false
+      "note": "Only Item 8 (p. 35) prints Products $355,533 million; Item 7 has the total and Services, so Products there is a subtraction.",
+      "verified": true
     },
     {
       "id": "g09",
@@ -149,7 +152,7 @@
         "$402,836 million",
         "2024: $350,018 million"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g10",
@@ -166,7 +169,7 @@
         "$132,170 million",
         "up $32,052 million (32%) from $100,118 million"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g11",
@@ -184,7 +187,7 @@
         "15% of revenues",
         "up $11.8 billion, mainly employee compensation and depreciation"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g12",
@@ -192,7 +195,8 @@
       "expected": {
         "report": "alphabet-fy2025",
         "items": [
-          "Item 1"
+          "Item 1",
+          "Item 7"
         ],
         "page": 8
       },
@@ -200,7 +204,8 @@
         "190,820 employees",
         "as of December 31, 2025"
       ],
-      "verified": false
+      "note": "The headcount is repeated in Item 7's highlights (p. 34).",
+      "verified": true
     },
     {
       "id": "g13",
@@ -217,7 +222,7 @@
         "$58,705 million",
         "2024: $43,229 million"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g14",
@@ -232,7 +237,7 @@
       "keyFacts": [
         "Mountain View, California"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g15",
@@ -248,7 +253,7 @@
         "32%",
         "operating income $129,039 million"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g16",
@@ -265,7 +270,7 @@
         "$716,924 million",
         "2024: $637,959 million"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g17",
@@ -273,7 +278,6 @@
       "expected": {
         "report": "amazon-fy2025",
         "items": [
-          "Item 7",
           "Item 8"
         ],
         "page": 48
@@ -282,7 +286,8 @@
         "$77,670 million",
         "2024: $59,248 million"
       ],
-      "verified": false
+      "note": "Item 7 never states net income; only Item 8 has $77,670 million.",
+      "verified": true
     },
     {
       "id": "g18",
@@ -297,7 +302,7 @@
       "keyFacts": [
         "approximately 1,576,000 full-time and part-time employees"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g19",
@@ -314,7 +319,7 @@
         "AWS net sales $128,725 million",
         "2024: $107,556 million"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g20",
@@ -322,15 +327,18 @@
       "expected": {
         "report": "amazon-fy2025",
         "items": [
+          "Item 7",
           "Item 8"
         ],
         "page": 48
       },
       "keyFacts": [
         "Amazon reports no separate R&D line",
-        "the nearest line is Technology and infrastructure: $108,521 million"
+        "the nearest line is Technology and infrastructure: $108,521 million",
+        "that line mixes R&D payroll with infrastructure costs (servers, data centers), so it is not an R&D figure"
       ],
-      "verified": false
+      "note": "Trap: 'Capitalized research and development 22,701' (p. 77) is a deferred-tax item, not spending. Definition of the line: p. 37 (Item 7) and p. 55 (Item 8).",
+      "verified": true
     },
     {
       "id": "g21",
@@ -345,7 +353,7 @@
       "keyFacts": [
         "Washington's Puget Sound region and Arlington, Virginia"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g22",
@@ -362,7 +370,7 @@
         "$79,975 million",
         "2024: $68,593 million"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g23",
@@ -379,7 +387,7 @@
         "$94,827 million",
         "down from $97,690 million in 2024"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g24",
@@ -387,16 +395,16 @@
       "expected": {
         "report": "tesla-fy2025",
         "items": [
-          "Item 7",
           "Item 8"
         ],
         "page": 53
       },
       "keyFacts": [
-        "$3,855 million (attributable to common stockholders: $3,794 million)",
-        "2024: $7,153 million"
+        "$3,794 million attributable to common stockholders (net income including noncontrolling interests: $3,855 million)",
+        "2024: $7,091 million attributable ($7,153 million in total)"
       ],
-      "verified": false
+      "note": "3,794 matches data/metrics.json (C16: attributable to common stockholders). Neither figure is in Item 7.",
+      "verified": true
     },
     {
       "id": "g25",
@@ -412,7 +420,7 @@
         "approximately 1.64 million consumer vehicles delivered",
         "approximately 1.66 million produced"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g26",
@@ -427,7 +435,7 @@
       "keyFacts": [
         "46.7 GWh"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g27",
@@ -444,7 +452,7 @@
         "$6,411 million",
         "2024: $4,540 million"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g28",
@@ -459,7 +467,7 @@
       "keyFacts": [
         "Austin, Texas"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g29",
@@ -472,7 +480,7 @@
       "keyFacts": [
         "refusal: Microsoft's report is not in the sources"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "g30",
@@ -485,7 +493,21 @@
       "keyFacts": [
         "refusal: a forecast is not in the sources"
       ],
-      "verified": false
+      "verified": true
+    },
+    {
+      "id": "g31",
+      "question": "What was Apple's net income in fiscal 2027?",
+      "expected": {
+        "report": null,
+        "items": [],
+        "page": null
+      },
+      "keyFacts": [
+        "refusal: the report ends at fiscal 2026 (near miss: right company and metric, wrong year)"
+      ],
+      "note": "The tool must answer 'not found' and the model must not fall back to fiscal 2026's $132,175 million.",
+      "verified": true
     }
   ]
 }
